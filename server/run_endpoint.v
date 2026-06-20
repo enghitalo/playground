@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import runners
 
 struct RunResponse {
@@ -22,7 +22,7 @@ fn (mut app Server) run() vweb.Result {
 	}) }
 
 	return app.json(RunResponse{
-		output: res.output
+		output:       res.output
 		build_output: res.build_output
 	})
 }

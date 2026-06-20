@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import os
 import db.sqlite
 import isolate
@@ -19,11 +19,11 @@ pub mut:
 // If the code is not provided, an error is returned.
 fn (mut app Server) get_request_code() !models.CodeStorage {
 	return models.CodeStorage{
-		id: 0
-		code: app.form['code'] or { return error('No code was provided.') }
-		hash: ''
-		build_arguments: app.form['build-arguments'] or { '' }
-		run_arguments: app.form['run-arguments'] or { '' }
+		id:                0
+		code:              app.form['code'] or { return error('No code was provided.') }
+		hash:              ''
+		build_arguments:   app.form['build-arguments'] or { '' }
+		run_arguments:     app.form['run-arguments'] or { '' }
 		run_configuration: app.form['run-configuration'] or { '0' }.int()
 	}
 }
@@ -122,5 +122,6 @@ fn main() {
 
 	mut app := &Server{}
 	app.init_once()
+	println('App running at port ${port}')
 	vweb.run(app, port)
 }

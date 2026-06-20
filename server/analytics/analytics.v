@@ -9,12 +9,12 @@ pub fn send_analytics(req http.Request, url string) {
 	referrer := req.header.get(.referer) or { '' }
 
 	event := AnalyticsEvent{
-		url: url
-		event_kind: 0
-		site_id: 0
-		user_agent: user_agent
+		url:             url
+		event_kind:      0
+		site_id:         0
+		user_agent:      user_agent
 		accept_language: accept_language
-		referrer: referrer
+		referrer:        referrer
 	}
 
 	data := json.encode(event)

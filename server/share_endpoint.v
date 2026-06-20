@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import models
 import crypto.md5
 
@@ -15,7 +15,7 @@ struct ShareResponse {
 fn (mut app Server) share() vweb.Result {
 	snippet := app.get_request_code() or {
 		return app.json(ShareResponse{
-			hash: ''
+			hash:  ''
 			error: err.msg()
 		})
 	}

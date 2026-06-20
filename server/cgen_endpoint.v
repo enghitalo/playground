@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import runners
 
 struct CgenResponse {
@@ -23,8 +23,8 @@ fn (mut app Server) cgen() vweb.Result {
 		})
 	}
 	return app.json(CgenResponse{
-		cgen_code: res
-		exit_code: exit_code
+		cgen_code:    res
+		exit_code:    exit_code
 		build_output: build_output
 	})
 }

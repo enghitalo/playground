@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import models
 
 @['/p/:hash'; get]
@@ -34,6 +34,6 @@ fn (mut app Server) get_by_hash() vweb.Result {
 
 	return app.json(GetByHashResponse{
 		snippet: snippet
-		found: true
+		found:   true
 	})
 }

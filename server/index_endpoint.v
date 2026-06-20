@@ -1,7 +1,7 @@
 module main
 
 import os
-import vweb
+import vwebcompat as vweb
 import analytics
 
 @['/'; get]

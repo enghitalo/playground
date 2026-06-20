@@ -9,6 +9,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 # use bash
 SHELL ["/bin/bash", "-c"]
 
+# update v version
+RUN v up
+
 # install apt-utils
 RUN apt-get update -y \
   && apt-get install -y apt-utils 2> >( grep -v 'debconf: delaying package configuration, since apt-utils is not installed' >&2 ) \

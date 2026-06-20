@@ -4,7 +4,6 @@ import os
 import isolate
 import models
 import logger
-import srackham.pcre2
 
 pub struct RunResult {
 pub:
@@ -126,7 +125,7 @@ fn run_in_sandbox(snippet models.CodeStorage, as_test bool) !RunResult {
 		logger.log(snippet.code, run_output) or { eprintln('[WARNING] Failed to log code.') }
 
 		return RunResult{
-			output: prettify(run_output)
+			output:       prettify(run_output)
 			build_output: ''
 		}
 	}
@@ -189,13 +188,25 @@ fn run_in_sandbox(snippet models.CodeStorage, as_test bool) !RunResult {
 	}
 
 	return RunResult{
-		output: prettify(run_res_result)
+		output:       prettify(run_res_result)
 		build_output: prettify(build_output)
 	}
 }
 
-const regex_arguments_validator = pcre2.compile('[^\\w\\d\\-=]') or { panic(err) }
-
+// prepare_user_arguments sanitizes user-provided compiler/program arguments
+// before they are interpolated into the sandbox command line. Every character
+// that is not a letter, digit, `_`, `-` or `=` is replaced with a space.
+// This mirrors the previous pcre2-based validator (`[^\w\d\-=]` -> ' ') without
+// requiring an external regex dependency.
 fn prepare_user_arguments(args string) string {
-	return runners.regex_arguments_validator.replace_all(args, ' ')
+	mut b := []u8{cap: args.len}
+	for c in args {
+		if (c >= `a` && c <= `z`) || (c >= `A` && c <= `Z`) || (c >= `0` && c <= `9`)
+			|| c == `_` || c == `-` || c == `=` {
+			b << c
+		} else {
+			b << ` `
+		}
+	}
+	return b.bytestr()
 }

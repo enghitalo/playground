@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import os
 
 struct VersionResponse {

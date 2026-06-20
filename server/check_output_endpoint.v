@@ -1,6 +1,6 @@
 module main
 
-import vweb
+import vwebcompat as vweb
 import runners
 import v.util.diff
 
@@ -35,15 +35,14 @@ fn (mut app Server) check_output() vweb.Result {
 	if expected_output == res {
 		return app.json(CheckOutputResponse{
 			is_equal: true
-			output: res
+			output:   res
 		})
 	}
 
-	diff_cmd := diff.find_working_diff_command() or { '' }
-	diff_res := diff.color_compare_strings(diff_cmd, 'output', expected_output, res)
+	diff_res := diff.compare_text(expected_output, res) or { '' }
 
 	return app.json(CheckOutputResponse{
 		output: res
-		diff: diff_res
+		diff:   diff_res
 	})
 }
